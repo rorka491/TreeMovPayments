@@ -21,3 +21,19 @@ async def root():
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
+
+
+INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY")
+
+@app.get("/api/client/{client_id}/status")
+def get_client_status(client_id: str):
+    db = SessionLocal()
+    client = db.query(Client).filter(Client.client_id == client_id).first()
+    db.close()
+    if not client:
+        return JSONResponse(status_code=404, content={"error": "Client not found"})
+    return {
+        "client_id": client.client_id,
+        "is_active": client.is_active,
+        "subscription_type": client.subscription_type
+    }
