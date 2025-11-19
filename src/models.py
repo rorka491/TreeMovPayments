@@ -27,3 +27,12 @@ class Subscription(Base):
     activated_at = Column(DateTime, nullable=True)
     expires_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+class Client(Base):
+    __tablename__ = "clients"
+
+    client_id = Column(String, primary_key=True, index=True)
+    subscription_type = Column(String)
+    is_active = Column(Boolean, default=False)
+    amount = Column(Float, nullable=True)
+    payment_id = Column(String, nullable=True)
